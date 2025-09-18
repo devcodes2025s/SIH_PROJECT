@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"></div>
+                <h1>MyCampus</h1>
+            </div>
+            <div class="sidebar-nav">
+                <a href="#" class="active" data-page="overview">
+                    <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Overview</span>
+                </a>
+                <a href="#" data-page="activities">
+                    <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"></path></svg>
+                    <span>Activities</span>
+                </a>
+                <a href="#" data-page="reports">
+                    <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path></svg>
+                    <span>Reports</span>
+                </a>
+                 <a href="#" data-page="achievements">
+                    <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0L8 8.25H3.14c-1.63 0-2.35 2.03-1.07 3.06l4.28 3.53-1.64 5.23c-.49 1.55 1.3 2.91 2.66 1.95l4.52-2.94 4.52 2.94c1.36.96 3.15-.4 2.66-1.95l-1.64-5.23 4.28-3.53c1.28-1.03.56-3.06-1.07-3.06H12l-.51-5.08z" clip-rule="evenodd"></path></svg>
+                    <span>Achievements</span>
+                </a>
+                <a href="#" data-page="settings">
+                    <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"></path></svg>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="header">
+                <h2 id="page-title">Student Activity Records</h2>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M11 3a8 8 0 100 16 8 8 0 100-16zM21 21l-4.35-4.35"/></svg>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <div class="profile-icon"></div>
+                </div>
+            </header>
+
+            <div class="dashboard-layout">
+                <div class="main-content-area">
+                    <!-- Overview Page -->
+                    <div id="overview-page" class="page-content active">
+                        <section class="quick-stats">
+                            <div class="stat-card">
+                                <h3>Total Activities</h3>
+                                <p class="stat-value">84</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Hours Logged</h3>
+                                <p class="stat-value">128</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Completed Courses</h3>
+                                <p class="stat-value">12</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Avg. Engagement</h3>
+                                <p class="stat-value">8.7</p>
+                            </div>
+                        </section>
+
+                        <div class="content-grid">
+                            <section class="card recent-activities">
+                                <h3 class="card-header">Recent Activities</h3>
+                                <div class="activity-item">
+                                    <div class="activity-avatar"></div>
+                                    <div class="activity-details">
+                                        <p>Completed Math Quiz 101</p>
+                                        <span>Academic | 2 days ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar"></div>
+                                    <div class="activity-details">
+                                        <p>Joined "Introduction to Python" Workshop</p>
+                                        <span>Skill Development | 4 days ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar"></div>
+                                    <div class="activity-details">
+                                        <p>Volunteered at Community Cleanup</p>
+                                        <span>Community Service | 1 week ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar"></div>
+                                    <div class="activity-details">
+                                        <p>Attended Science Club Meeting</p>
+                                        <span>Extra-Curricular | 1 week ago</span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <div class="right-column">
+                                <section class="card data-analytics">
+                                    <h3 class="card-header">Data Analytics & Progress</h3>
+                                    <div class="chart-placeholder">Academic vs. Extra-Curriculars Chart</div>
+                                    <div class="chart-placeholder">Skill Growth Over Time Chart</div>
+                                    <div class="chart-placeholder">Participation Trends Chart</div>
+                                </section>
+
+                                <section class="card ai-suggestions">
+                                    <h3 class="card-header">AI-Based Course Suggestions</h3>
+                                    <div class="suggestion-item">
+                                        <div class="suggestion-logo"></div>
+                                        <div class="suggestion-details">
+                                            <p>IBM AI Engineering Professional</p>
+                                        </div>
+                                        <button class="view-course-btn">View</button>
+                                    </div>
+                                    <div class="suggestion-item">
+                                        <div class="suggestion-logo"></div>
+                                        <div class="suggestion-details">
+                                            <p>Microsoft Certified: Azure AI</p>
+                                        </div>
+                                        <button class="view-course-btn">View</button>
+                                    </div>
+                                    <div class="suggestion-item">
+                                        <div class="suggestion-logo"></div>
+                                        <div class="suggestion-details">
+                                            <p>Google IT Support Certificate</p>
+                                        </div>
+                                        <button class="view-course-btn">View</button>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activities Page -->
+                    <div id="activities-page" class="page-content">
+                        <div class="page-header">
+                            <h3>My Activities</h3>
+                            <div class="page-actions">
+                                <select class="filter-select">
+                                    <option value="all">All Categories</option>
+                                    <option value="academic">Academic</option>
+                                    <option value="extracurricular">Extra-Curricular</option>
+                                    <option value="community">Community Service</option>
+                                    <option value="skill">Skill Development</option>
+                                </select>
+                                <button class="btn-primary">Add Activity</button>
+                            </div>
+                        </div>
+
+                        <div class="activities-grid">
+                            <div class="activity-card">
+                                <div class="activity-header">
+                                    <div class="activity-icon academic"></div>
+                                    <div class="activity-meta">
+                                        <h4>Advanced Mathematics</h4>
+                                        <span class="category">Academic</span>
+                                    </div>
+                                    <div class="activity-status completed">Completed</div>
+                                </div>
+                                <p class="activity-description">Completed advanced calculus and linear algebra coursework with distinction.</p>
+                                <div class="activity-stats">
+                                    <span>Duration: 16 weeks</span>
+                                    <span>Hours: 48</span>
+                                    <span>Grade: A+</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-card">
+                                <div class="activity-header">
+                                    <div class="activity-icon skill"></div>
+                                    <div class="activity-meta">
+                                        <h4>Python Programming Workshop</h4>
+                                        <span class="category">Skill Development</span>
+                                    </div>
+                                    <div class="activity-status in-progress">In Progress</div>
+                                </div>
+                                <p class="activity-description">Intensive 8-week Python programming course covering data structures and algorithms.</p>
+                                <div class="activity-stats">
+                                    <span>Duration: 8 weeks</span>
+                                    <span>Progress: 75%</span>
+                                    <span>Hours: 24/32</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-card">
+                                <div class="activity-header">
+                                    <div class="activity-icon community"></div>
+                                    <div class="activity-meta">
+                                        <h4>Community Cleanup Initiative</h4>
+                                        <span class="category">Community Service</span>
+                                    </div>
+                                    <div class="activity-status completed">Completed</div>
+                                </div>
+                                <p class="activity-description">Organized and participated in local environmental cleanup efforts.</p>
+                                <div class="activity-stats">
+                                    <span>Duration: 1 day</span>
+                                    <span>Hours: 6</span>
+                                    <span>Impact: 50 volunteers</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-card">
+                                <div class="activity-header">
+                                    <div class="activity-icon extracurricular"></div>
+                                    <div class="activity-meta">
+                                        <h4>Debate Club President</h4>
+                                        <span class="category">Extra-Curricular</span>
+                                    </div>
+                                    <div class="activity-status ongoing">Ongoing</div>
+                                </div>
+                                <p class="activity-description">Leading the university debate team and organizing inter-college competitions.</p>
+                                <div class="activity-stats">
+                                    <span>Duration: Academic Year</span>
+                                    <span>Hours: 120+</span>
+                                    <span>Events: 12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Page -->
+                    <div id="reports-page" class="page-content">
+                        <div class="page-header">
+                            <h3>Progress Reports</h3>
+                            <div class="page-actions">
+                                <select class="period-select">
+                                    <option value="semester">This Semester</option>
+                                    <option value="year">This Year</option>
+                                    <option value="all">All Time</option>
+                                </select>
+                                <button class="btn-secondary">Export PDF</button>
+                            </div>
+                        </div>
+
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <h4>Academic Performance</h4>
+                                <div class="performance-indicator">
+                                    <div class="performance-circle" data-percentage="85">
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="performance-details">
+                                        <p>Overall GPA: 3.8/4.0</p>
+                                        <p>Courses Completed: 12</p>
+                                        <p>Credits Earned: 48</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="report-card">
+                                <h4>Skill Development</h4>
+                                <div class="skills-progress">
+                                    <div class="skill-item">
+                                        <span>Programming</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 90%"></div>
+                                        </div>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="skill-item">
+                                        <span>Leadership</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="skill-item">
+                                        <span>Communication</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 95%"></div>
+                                        </div>
+                                        <span>95%</span>
+                                    </div>
+                                    <div class="skill-item">
+                                        <span>Teamwork</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 88%"></div>
+                                        </div>
+                                        <span>88%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="report-card full-width">
+                                <h4>Monthly Activity Breakdown</h4>
+                                <div class="chart-container">
+                                    <div class="chart-placeholder large">Monthly Activities Chart - Click to load interactive chart</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements Page -->
+                    <div id="achievements-page" class="page-content">
+                        <div class="page-header">
+                            <h3>My Achievements</h3>
+                            <div class="achievement-summary">
+                                <span class="achievement-count">24 Badges Earned</span>
+                                <span class="achievement-points">1,250 Points</span>
+                            </div>
+                        </div>
+
+                        <div class="achievements-grid">
+                            <div class="achievement-card earned">
+                                <div class="achievement-badge">
+                                    <div class="badge-icon gold">🏆</div>
+                                </div>
+                                <h4>Academic Excellence</h4>
+                                <p>Maintained GPA above 3.8 for consecutive semesters</p>
+                                <div class="achievement-date">Earned: September 2025</div>
+                            </div>
+
+                            <div class="achievement-card earned">
+                                <div class="achievement-badge">
+                                    <div class="badge-icon silver">👨‍💻</div>
+                                </div>
+                                <h4>Code Master</h4>
+                                <p>Completed 10+ programming projects with distinction</p>
+                                <div class="achievement-date">Earned: August 2025</div>
+                            </div>
+
+                            <div class="achievement-card earned">
+                                <div class="achievement-badge">
+                                    <div class="badge-icon bronze">🤝</div>
+                                </div>
+                                <h4>Community Leader</h4>
+                                <p>Led 5+ community service initiatives</p>
+                                <div class="achievement-date">Earned: July 2025</div>
+                            </div>
+
+                            <div class="achievement-card locked">
+                                <div class="achievement-badge">
+                                    <div class="badge-icon locked">🔒</div>
+                                </div>
+                                <h4>Research Pioneer</h4>
+                                <p>Publish research paper in academic journal</p>
+                                <div class="achievement-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span>60% Complete</span>
+                                </div>
+                            </div>
+
+                            <div class="achievement-card locked">
+                                <div class="achievement-badge">
+                                    <div class="badge-icon locked">🔒</div>
+                                </div>
+                                <h4>Innovation Award</h4>
+                                <p>Create innovative solution to real-world problem</p>
+                                <div class="achievement-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%"></div>
+                                    </div>
+                                    <span>30% Complete</span>
+                                </div>
+                            </div>
+
+                            <div class="achievement-card locked">
+                                <div class="achievement-badge">
+                                    <div class="badge-icon locked">🔒</div>
+                                </div>
+                                <h4>Global Impact</h4>
+                                <p>Contribute to international development project</p>
+                                <div class="achievement-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 10%"></div>
+                                    </div>
+                                    <span>10% Complete</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Page -->
+                    <div id="settings-page" class="page-content">
+                        <div class="page-header">
+                            <h3>Account Settings</h3>
+                        </div>
+
+                        <div class="settings-container">
+                            <div class="settings-section">
+                                <h4>Profile Information</h4>
+                                <div class="setting-item">
+                                    <label>Full Name</label>
+                                    <input type="text" value="John Doe" class="setting-input">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Email</label>
+                                    <input type="email" value="john.doe@university.edu" class="setting-input">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Student ID</label>
+                                    <input type="text" value="STU-2025-001" class="setting-input" readonly>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Department</label>
+                                    <select class="setting-select">
+                                        <option>Computer Science</option>
+                                        <option>Engineering</option>
+                                        <option>Mathematics</option>
+                                        <option>Physics</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h4>Preferences</h4>
+                                <div class="setting-item">
+                                    <label>Theme</label>
+                                    <select class="setting-select">
+                                        <option>Light Mode</option>
+                                        <option>Dark Mode</option>
+                                        <option>Auto (System)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Language</label>
+                                    <select class="setting-select">
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item checkbox-item">
+                                    <input type="checkbox" id="notifications" checked>
+                                    <label for="notifications">Enable Email Notifications</label>
+                                </div>
+                                <div class="setting-item checkbox-item">
+                                    <input type="checkbox" id="achievements">
+                                    <label for="achievements">Show Achievement Notifications</label>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h4>Privacy & Security</h4>
+                                <div class="setting-item">
+                                    <button class="btn-secondary">Change Password</button>
+                                </div>
+                                <div class="setting-item">
+                                    <button class="btn-secondary">Download My Data</button>
+                                </div>
+                                <div class="setting-item">
+                                    <button class="btn-danger">Delete Account</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-actions">
+                                <button class="btn-primary">Save Changes</button>
+                                <button class="btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar Sidebar -->
+                <aside class="calendar-sidebar">
+                    <div class="calendar-header">
+                        <h3>Upcoming Workshops</h3>
+                        <div class="calendar-nav">
+                            <button class="calendar-prev">‹</button>
+                            <span class="calendar-month">September 2025</span>
+                            <button class="calendar-next">›</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid">
+                        <div class="calendar-weekdays">
+                            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                        </div>
+                        <div class="calendar-days" id="calendar-days">
+                            <!-- Calendar days will be generated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="workshops-list">
+                        <div class="workshop-item">
+                            <div class="workshop-date">
+                                <span class="day">22</span>
+                                <span class="month">Sep</span>
+                            </div>
+                            <div class="workshop-details">
+                                <h4>Machine Learning Basics</h4>
+                                <p>2:00 PM - 4:00 PM</p>
+                                <span class="workshop-location">Room 201</span>
+                            </div>
+                        </div>
+
+                        <div class="workshop-item">
+                            <div class="workshop-date">
+                                <span class="day">25</span>
+                                <span class="month">Sep</span>
+                            </div>
+                            <div class="workshop-details">
+                                <h4>Web Development Workshop</h4>
+                                <p>10:00 AM - 12:00 PM</p>
+                                <span class="workshop-location">Lab 305</span>
+                            </div>
+                        </div>
+
+                        <div class="workshop-item">
+                            <div class="workshop-date">
+                                <span class="day">28</span>
+                                <span class="month">Sep</span>
+                            </div>
+                            <div class="workshop-details">
+                                <h4>Data Science Bootcamp</h4>
+                                <p>9:00 AM - 5:00 PM</p>
+                                <span class="workshop-location">Main Auditorium</span>
+                            </div>
+                        </div>
+
+                        <div class="workshop-item">
+                            <div class="workshop-date">
+                                <span class="day">02</span>
+                                <span class="month">Oct</span>
+                            </div>
+                            <div class="workshop-details">
+                                <h4>Career Development</h4>
+                                <p>3:00 PM - 5:00 PM</p>
+                                <span class="workshop-location">Conference Room A</span>
+                            </div>
+                        </div>
+
+                        <div class="workshop-item">
+                            <div class="workshop-date">
+                                <span class="day">05</span>
+                                <span class="month">Oct</span>
+                            </div>
+                            <div class="workshop-details">
+                                <h4>Research Methodology</h4>
+                                <p>1:00 PM - 3:00 PM</p>
+                                <span class="workshop-location">Library Hall</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
